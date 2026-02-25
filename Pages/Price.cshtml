@@ -1,0 +1,76 @@
+@page
+@model Индигра.Pages.PriceModel
+@{
+    ViewData["Title"] = "Прайс-лист";
+}
+
+<!-- Hero Section -->
+<section class="hero-section delivery-page">
+    <div class="container">
+        <div class="hero-content">
+            <h1 class="hero-title">Прайс-лист</h1>
+        </div>
+    </div>
+</section>
+
+<div class="delivery-page container" style="padding: 20px; font-family: Arial, sans-serif; line-height: 1.6; color: #333; background: transparent;">
+    
+        
+    <h2 class="section-title" style="margin-bottom: 60px; margin-top: 80px;">@Model.TableTitle</h2>
+    
+    @if (Model.TableData != null && Model.TableData.Rows.Any())
+    {
+        <div style="overflow-x: auto; margin-bottom: 50px;">
+            <table style="width: 100%; border-collapse: collapse; background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                <thead>
+                    <tr style="background: var(--gradient-primary); color: white;">
+                        @foreach (var column in Model.TableData.Columns)
+                        {
+                            <th style="padding: 15px; text-align: left; border: 1px solid #ddd;">@column.Header</th>
+                        }
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var row in Model.TableData.Rows)
+                    {
+                        <tr style="@(Model.TableData.Rows.IndexOf(row) % 2 == 1 ? "background: #f9f9f9;" : "")">
+                            @foreach (var cell in row.Cells)
+                            {
+                                <td style="padding: 12px; border: 1px solid #ddd; @(cell.Style)">@cell.Value</td>
+                            }
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div style="background: #fff3cd; padding: 20px; border-radius: 10px; border-left: 4px solid #ffc107; margin-bottom: 30px;">
+            <h3 style="color: #856404; margin-top: 0;">⚠️ Внимание</h3>
+            <p style="margin-bottom: 0;">Таблица прайс-листа пуста. Пожалуйста, войдите в систему администрирования для добавления данных.</p>
+        </div>
+    }
+
+    <div style="background: #f0f8ff; padding: 20px; border-radius: 10px; border-left: 4px solid var(--primary-blue); margin-bottom: 30px;">
+        <h3 style="color: var(--primary-blue); margin-top: 0;">📋 Дополнительная информация</h3>
+        <ul style="margin-bottom: 0;">
+            <li>Цены указаны за 1 кубический метр продукции</li>
+            <li>Доставка по Минску и Минской области</li>
+            <li>Возможна индивидуальная скидка при заказе от 10 м³</li>
+            <li>Все материалы сертифицированы и соответствуют ГОСТ</li>
+        </ul>
+    </div>
+
+    <div style="text-align: center; margin-top: 40px;">
+        <h3 style="color: var(--primary-blue); margin-bottom: 20px;">📞 Для заказа и консультации</h3>
+        <p style="font-size: 18px; margin-bottom: 15px;">
+            Звоните: <a href="tel:+375291083083" style="color: var(--primary-blue); font-weight: bold;">+375 29 108 30 83</a><br>
+            или <a href="tel:+375291697227" style="color: var(--primary-blue); font-weight: bold;">+375 29 169 72 27</a>
+        </p>
+        <p style="font-size: 16px;">
+            Email: <a href="mailto:indigra.beton@gmail.com" style="color: var(--primary-blue);">indigra.beton@gmail.com</a>
+        </p>
+    </div>
+    
+</div>

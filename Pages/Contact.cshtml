@@ -1,0 +1,150 @@
+﻿@page
+@model Индигра.Pages.ContactModel
+@{
+    ViewData["Title"] = "Контакты";
+}
+
+<div class="container py-5">
+    <h1 class="text-center mb-5">КОНТАКТЫ</h1>
+
+    <div class="row">
+        <!-- Первый столбик - Офис -->
+        <div class="col-md-6 mb-4">
+            <div class="contact-card">
+                <div class="contact-image">
+                    <img src="/images/Офис.png" alt="Офис" class="img-fluid">
+                </div>
+                <div class="contact-info">
+                    <h3 class="contact-title">🏢 ОФИС</h3>
+                    
+                    <div class="contact-item">
+                        <h4>📍 Адрес</h4>
+                        <p>г. Минск, ул. Монтажников, д. 39</p>
+                    </div>
+
+                    <div class="contact-item">
+                        <h4>🕐 РЕЖИМ РАБОТЫ</h4>
+                        <p>Пн-Пт: 9:00-17:00<br>Сб-Вс: выходной</p>
+                    </div>
+
+                    <div class="contact-item">
+                        <h4>📝 Прием заявок</h4>
+                        <p>Пн-Пт: 9:00-20:00<br>Сб-Вс: 10:00-17:00</p>
+                    </div>
+
+                    <div class="contact-item">
+                        <h4>📞 ТЕЛЕФОН</h4>
+                        <p><a href="tel:+375291083083">+375 29 108 30 83</a><br>
+                           <a href="tel:+375291697227">+375 29 169 72 27</a></p>
+                    </div>
+
+                    <div class="contact-item">
+                        <h4>📧 EMAIL</h4>
+                        <p><a href="mailto:indigra.beton@gmail.com">indigra.beton@gmail.com</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Второй столбик - Производство -->
+        <div class="col-md-6 mb-4">
+            <div class="contact-card">
+                <div class="contact-image">
+                    <img src="/images/Производство.webp" alt="Производство" class="img-fluid">
+                </div>
+                <div class="contact-info">
+                    <h3 class="contact-title">🏭 ПРОИЗВОДСТВО</h3>
+                    
+                    <div class="contact-item">
+                        <h4>📍 Адрес</h4>
+                        <p>г. Минск, ул. Монтажников, д. 39</p>
+                    </div>
+
+                    <div class="contact-item">
+                        <h4>🕐 РЕЖИМ РАБОТЫ</h4>
+                        <p>Пн-Пт: 8:00-17:00<br>Сб-Вс: выходной</p>
+                    </div>
+
+                    <div class="contact-item">
+                        <h4>📞 ТЕЛЕФОН</h4>
+                        <p><a href="tel:+375291697227">+375 29 169 72 27</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Карта с координатами -->
+    <div class="row mt-5">
+        <div class="col-12">
+            <div class="contact-card">
+                <div class="contact-info">
+                    <h3 class="contact-title">🗺️ КАРТА РАСПОЛОЖЕНИЯ</h3>
+                    <div class="map-container">
+                        <div id="map" style="width: 100%; height: 450px; border-radius: 15px;"></div>
+                    </div>
+                    
+                    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+                    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+                    <script>
+                        var map = L.map('map').setView([53.86805188015046, 27.38908660918188], 17);
+                        
+                        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: ''
+                        }).addTo(map);
+                        
+                        // Маркер офиса
+                        var officeIcon = L.divIcon({
+                            html: '<div style="background: #3b82f6; color: white; border-radius: 50%; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; font-weight: bold; border: 3px solid white; box-shadow: 0 2px 5px rgba(0,0,0,0.3);">🏢</div>',
+                            iconSize: [30, 30],
+                            className: 'custom-div-icon'
+                        });
+                        
+                        var productionIcon = L.divIcon({
+                            html: '<div style="background: #ef4444; color: white; border-radius: 50%; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; font-weight: bold; border: 3px solid white; box-shadow: 0 2px 5px rgba(0,0,0,0.3);">🏭</div>',
+                            iconSize: [30, 30],
+                            className: 'custom-div-icon'
+                        });
+                        
+                        L.marker([53.86860542472731, 27.391564970135555], {icon: officeIcon})
+                            .addTo(map)
+                            .bindPopup('<b>🏢 Офис</b><br>г. Минск, ул. Монтажников, д. 39<br>📞 +375 29 108 30 83');
+                        
+                        L.marker([53.867498335573615, 27.3866082482287], {icon: productionIcon})
+                            .addTo(map)
+                            .bindPopup('<b>🏭 Производство</b><br>г. Минск, ул. Монтажников, д. 39<br>📞 +375 29 169 72 27');
+                    </script>
+                    <div class="map-legend mt-3">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="legend-item">
+                                    <span class="legend-color office"></span>
+                                    <strong>🏢 Офис:</strong> г. Минск, ул. Монтажников, д. 39
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="legend-item">
+                                    <span class="legend-color production"></span>
+                                    <strong>🏭 Производство:</strong> г. Минск, ул. Монтажников, д. 39
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row mt-3">
+                            <div class="col-md-6">
+                                <a href="https://yandex.ru/maps/?rtext=~53.86860542472731,27.391564970135555" target="_blank" class="btn btn-primary w-100 mb-2">
+                                    🗺️ Маршрут до офиса в Яндекс Картах
+                                </a>
+                            </div>
+                            <div class="col-md-6">
+                                <a href="https://yandex.ru/maps/?rtext=~53.867498335573615,27.3866082482287" target="_blank" class="btn btn-danger w-100 mb-2">
+                                    🗺️ Маршрут до производства в Яндекс Картах
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

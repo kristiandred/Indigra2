@@ -1,0 +1,132 @@
+﻿@page
+@model Индигра.Pages.OrderModel
+@{
+    ViewData["Title"] = "Оформление заказа";
+}
+
+<div class="container py-5">
+    <h1 class="text-center mb-5">ОФОРМЛЕНИЕ ЗАКАЗА</h1>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-body">
+                    <form id="orderForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="product" class="form-label">Выберите продукт *</label>
+                                <select class="form-select" id="product" required>
+                                    <option value="">Выберите тип бетона</option>
+                                    <option value="m100">Бетон М100 - 3 800 ₽/м³</option>
+                                    <option value="m200">Бетон М200 - 4 000 ₽/м³</option>
+                                    <option value="m300">Бетон М300 - 4 200 ₽/м³</option>
+                                    <option value="m350">Бетон М350 - 4 500 ₽/м³</option>
+                                    <option value="m400">Бетон М400 - 4 800 ₽/м³</option>
+                                    <option value="mortar">Раствор М100 - 3 200 ₽/м³</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="volume" class="form-label">Объем, м³ *</label>
+                                <input type="number" class="form-control" id="volume" min="1" max="1000" required>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="deliveryAddress" class="form-label">Адрес доставки *</label>
+                            <input type="text" class="form-control" id="deliveryAddress" placeholder="Введите полный адрес доставки" required>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="deliveryDate" class="form-label">Желаемая дата доставки *</label>
+                                <input type="date" class="form-control" id="deliveryDate" required>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="deliveryTime" class="form-label">Желаемое время доставки</label>
+                                <select class="form-select" id="deliveryTime">
+                                    <option value="any">В любое время</option>
+                                    <option value="morning">Утро (8:00-12:00)</option>
+                                    <option value="day">День (12:00-16:00)</option>
+                                    <option value="evening">Вечер (16:00-20:00)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Способ оплаты *</label>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="payment" id="cash" value="cash" checked>
+                                <label class="form-check-label" for="cash">
+                                    Наличными при получении
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="payment" id="bank" value="bank">
+                                <label class="form-check-label" for="bank">
+                                    Безналичный расчет для юр. лиц
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="payment" id="card" value="card">
+                                <label class="form-check-label" for="card">
+                                    Перевод на карту
+                                </label>
+                            </div>
+                        </div>
+
+                        <hr>
+
+                        <h5>Контактная информация</h5>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="clientName" class="form-label">Ваше имя *</label>
+                                <input type="text" class="form-control" id="clientName" required>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="clientPhone" class="form-label">Телефон *</label>
+                                <input type="tel" class="form-control" id="clientPhone" required>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="clientEmail" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="clientEmail">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="comments" class="form-label">Комментарий к заказу</label>
+                            <textarea class="form-control" id="comments" rows="3" placeholder="Дополнительные пожелания или уточнения"></textarea>
+                        </div>
+
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="agree" required>
+                            <label class="form-check-label" for="agree">
+                                Я согласен на обработку персональных данных *
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-lg w-100">ОФОРМИТЬ ЗАКАЗ</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Установка минимальной даты на завтра
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    const minDate = tomorrow.toISOString().split('T')[0];
+    document.getElementById('deliveryDate').min = minDate;
+
+    document.getElementById('orderForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        alert('Спасибо! Ваш заказ успешно оформлен. Наш менеджер свяжется с вами для подтверждения в течение 30 минут.');
+        this.reset();
+    });
+</script>

@@ -1,0 +1,275 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Производство и продажа бетона";
+}
+
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="hero-content">
+            <h1 class="hero-title">БЕТОН НА ЗАКАЗ С ДОСТАВКОЙ</h1>
+            <p class="hero-subtitle">Высококачественный бетон от производителя с доставкой по региону</p>
+            <div class="hero-buttons">
+                <a href="#calculator" class="btn btn-primary btn-lg">Рассчитать стоимость</a>
+                <a href="tel:+79991234567" class="btn btn-outline-light btn-lg">Позвонить</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Преимущества -->
+<section class="advantages py-5">
+    <div class="container">
+        <h2 class="text-center mb-5">НАШИ ПРЕИМУЩЕСТВА</h2>
+        <div class="row">
+            <div class="col-md-3 col-sm-6 mb-4">
+                <div class="advantage-card text-center">
+                    <div class="advantage-icon">🚚</div>
+                    <h4>Быстрая доставка</h4>
+                    <p>Доставка в день заказа собственным автопарком</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6 mb-4">
+                <div class="advantage-card text-center">
+                    <div class="advantage-icon">🏭</div>
+                    <h4>Собственное производство</h4>
+                    <p>Контроль качества на всех этапах производства</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6 mb-4">
+                <div class="advantage-card text-center">
+                    <div class="advantage-icon">💰</div>
+                    <h4>Лучшая цена</h4>
+                    <p>Цены от производителя без посредников</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6 mb-4">
+                <div class="advantage-card text-center">
+                    <div class="advantage-icon">✅</div>
+                    <h4>Гарантия качества</h4>
+                    <p>Соответствие ГОСТ и техническим требованиям</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Продукция -->
+<section class="products py-5 bg-light">
+    <div class="container">
+        <h2 class="text-center mb-5">НАША ПРОДУКЦИЯ</h2>
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="product-card">
+                    <div class="product-image" style="background-color: #e0e0e0; height: 200px;"></div>
+                    <div class="product-body p-3">
+                        <h4>Бетон М100-М300</h4>
+                        <p>Для подготовительных работ и легких конструкций</p>
+                        <div class="product-price">от 3 800 ₽/м³</div>
+                        <button class="btn btn-primary w-100 mt-2">Заказать</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="product-card">
+                    <div class="product-image" style="background-color: #c0c0c0; height: 200px;"></div>
+                    <div class="product-body p-3">
+                        <h4>Бетон М350-М500</h4>
+                        <p>Для фундаментов, перекрытий и несущих конструкций</p>
+                        <div class="product-price">от 4 500 ₽/м³</div>
+                        <button class="btn btn-primary w-100 mt-2">Заказать</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="product-card">
+                    <div class="product-image" style="background-color: #a0a0a0; height: 200px;"></div>
+                    <div class="product-body p-3">
+                        <h4>Раствор кладочный</h4>
+                        <p>Для кладки кирпича, блоков и других строительных работ</p>
+                        <div class="product-price">от 3 200 ₽/м³</div>
+                        <button class="btn btn-primary w-100 mt-2">Заказать</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Калькулятор -->
+<section class="calculator py-5" id="calculator">
+    <div class="container">
+        <h2 class="text-center mb-5">РАССЧИТАТЬ СТОИМОСТЬ</h2>
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="calculator-card p-4">
+                    <form id="calcForm">
+                        <div class="mb-3">
+                            <label for="productType" class="form-label">Тип бетона</label>
+                            <select class="form-select" id="productType">
+                                <option value="3800">Бетон М100-М300 (3 800 ₽/м³)</option>
+                                <option value="4500">Бетон М350-М500 (4 500 ₽/м³)</option>
+                                <option value="3200">Раствор кладочный (3 200 ₽/м³)</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="volume" class="form-label">Объем, м³</label>
+                            <input type="number" class="form-control" id="volume" min="1" max="100" value="10">
+                        </div>
+                        <div class="mb-3">
+                            <label for="delivery" class="form-label">Доставка</label>
+                            <select class="form-select" id="delivery">
+                                <option value="0">Самовывоз</option>
+                                <option value="5000">В пределах города (+5 000 ₽)</option>
+                                <option value="10000">За городом (+10 000 ₽)</option>
+                            </select>
+                        </div>
+                        <div class="result mb-3 p-3 bg-light rounded">
+                            <h5>Итого: <span id="totalPrice">0</span> ₽</h5>
+                        </div>
+                        <button type="button" class="btn btn-primary w-100" onclick="calculateTotal()">Рассчитать</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Контакты -->
+<section class="contacts py-5">
+    <div class="container">
+        <h2 class="text-center mb-5">КОНТАКТЫ</h2>
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <div class="contact-info">
+                    <h4><i class="fas fa-map-marker-alt"></i> Адрес</h4>
+                    <p>г. Москва, ул. Промышленная, д. 15</p>
+
+                    <h4><i class="fas fa-phone"></i> Телефон</h4>
+                    <p><a href="tel:+79991234567">+7 (999) 123-45-67</a></p>
+
+                    <h4><i class="fas fa-envelope"></i> Email</h4>
+                    <p><a href="mailto:info@beton.ru">info@beton.ru</a></p>
+
+                    <h4><i class="fas fa-clock"></i> Режим работы</h4>
+                    <p>Пн-Пт: 8:00-20:00<br>Сб-Вс: 9:00-18:00</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="map-placeholder" style="height: 300px; background-color: #e0e0e0; display: flex; align-items: center; justify-content: center;">
+                    <p>Карта расположения</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    function calculateTotal() {
+        const price = parseInt(document.getElementById('productType').value);
+        const volume = parseInt(document.getElementById('volume').value);
+        const delivery = parseInt(document.getElementById('delivery').value);
+        const total = price * volume + delivery;
+        document.getElementById('totalPrice').textContent = total.toLocaleString('ru-RU');
+    }
+
+    // Initial calculation
+    calculateTotal();
+</script>
+
+<style>
+    .hero-section {
+        background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://soyz-beton.ru/images/hero-bg.jpg');
+        background-size: cover;
+        background-position: center;
+        color: white;
+        padding: 100px 0;
+        text-align: center;
+    }
+
+    .hero-title {
+        font-size: 2.5rem;
+        font-weight: bold;
+        margin-bottom: 20px;
+    }
+
+    .hero-subtitle {
+        font-size: 1.2rem;
+        margin-bottom: 30px;
+    }
+
+    .hero-buttons {
+        display: flex;
+        gap: 15px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .advantage-card {
+        padding: 20px;
+        border: 1px solid #e0e0e0;
+        border-radius: 10px;
+        transition: transform 0.3s;
+    }
+
+    .advantage-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .advantage-icon {
+        font-size: 2.5rem;
+        margin-bottom: 15px;
+    }
+
+    .product-card {
+        border: 1px solid #e0e0e0;
+        border-radius: 10px;
+        overflow: hidden;
+        transition: transform 0.3s;
+    }
+
+    .product-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .product-price {
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: #1b6ec2;
+    }
+
+    .calculator-card {
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .contact-info h4 {
+        margin-top: 20px;
+        color: #1b6ec2;
+    }
+
+    .contact-info h4 i {
+        margin-right: 10px;
+    }
+
+    @@media (max-width: 768px) {
+        .hero-title {
+            font-size: 1.8rem;
+        }
+
+        .hero-buttons {
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .hero-buttons .btn {
+            width: 100%;
+            max-width: 300px;
+            margin-bottom: 10px;
+        }
+    }
+</style>
